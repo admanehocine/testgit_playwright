@@ -6,13 +6,15 @@ import { link } from 'node:fs'
 //cliquer sur le boutton inscription
 //remplir les champs  
 // ensuite cliquer sur le button valide 
-
-test("un test qui ne permet de s'inscrire sur le site https://agropeyi.fr/", async ({ page }) => {
-    //email random
-    let number = Math.floor(Math.random() * 200) + 10
+ let number = Math.floor(Math.random() * 200) + 10
     let email = "kenza" + number + "@gmail.com"
     // password random
     let password = "pass" + number + "012@"
+
+
+test("un test qui ne permet de s'inscrire sur le site https://agropeyi.fr/", async ({ page }) => {
+    //email random
+   
 
     await page.goto("https://agropeyi.fr/")
 
@@ -31,4 +33,14 @@ test("un test qui ne permet de s'inscrire sur le site https://agropeyi.fr/", asy
     await page.getByRole("button", { name: "S'inscrire" }).click()
     await expect(page.locator(".alert.alert-success")).toBeVisible()
 })
+
+test("description: faire le login", async({page}) =>
+{
+await page.goto("https://agropeyi.fr/")
+await page.getByRole("link", { name: "Connexion" }).click()
+await page.locator("#email").fill(email)
+await page.locator("#mot_de_passe").fill(password)
+await page.getByRole("button", { name: "Se connecter" }).click()
+} )
+
 
